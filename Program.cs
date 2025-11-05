@@ -12,14 +12,22 @@ namespace xadrez_console
     {
         static void Main(string[] args)
         {
-            Tabuleiro tab = new Tabuleiro(8, 8);
 
-            tab.ColocarPeca(new Rei(tab, Cor.Preta), new Posicao(1, 0));
-            tab.ColocarPeca(new Torre(tab, Cor.Preta), new Posicao(5, 2));
-            tab.ColocarPeca(new Rainha(tab , Cor.Preta), new Posicao(7, 6));
+            try
+            {
+                Tabuleiro tab = new Tabuleiro(8, 8);
+
+                tab.ColocarPeca(new Rei(tab, Cor.Preta), new Posicao(1, 0));
+                tab.ColocarPeca(new Torre(tab, Cor.Preta), new Posicao(6, 7));
+                tab.ColocarPeca(new Rainha(tab , Cor.Preta), new Posicao(6, 7));
+                
+
+                Tela.ImprimirTabuleiro(tab);
+            } catch (TabuleiroException e)
+            {
+                Console.WriteLine(e.Message);
+            }
             
-
-            Tela.ImprimirTabuleiro(tab);
 
             Console.ReadLine();
         }

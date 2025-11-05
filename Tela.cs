@@ -9,18 +9,19 @@ namespace xadrez_console
         {
             for (int i = 0; i<Tab.Linha; i++)
             {
-                for (int j = 0; j<Tab.Coluna; j++)
+                for (int j = 0; j < Tab.Coluna; j++)
                 {
                     if (Tab.Peca(i, j) == null)
                     {
-                        Console.Write("-");
+                        Console.Write(":" + " ");
                     }
                     else
                     {
-                        Console.Write(Tab.Peca(i,j) + " ");
+                        Console.Write(Tab.Peca(i, j) + " ");
                     }
-                    
+
                 }
+                Console.WriteLine();
             }
         }
     }
