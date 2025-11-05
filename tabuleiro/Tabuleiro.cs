@@ -2,15 +2,26 @@ namespace tabuleiro
 {
     class Tabuleiro
     {
-        public int Linhas { get; set; }
-        public int Colunas { get; set; }
-        private Peca[,] pecas;
+        public int Linha { get; set; }
+        public int Coluna { get; set; }
+        private readonly Peca[,] Pecas;
 
-        public Tabuleiro(int linhas, int colunas)
+        public Tabuleiro(int linha, int coluna)
         {
-            Linhas = linhas;
-            Colunas = colunas;
-            pecas = new Peca[linhas, colunas];
+            Linha = linha;
+            Coluna = coluna;
+            Pecas = new Peca[linha, coluna];
+        }
+
+        public Peca Peca(int linha, int coluna)
+        {
+            return Pecas[linha, coluna];
+        }
+        
+        public void ColocarPeca(Peca p, Posicao pos)
+        {
+            Pecas[pos.Linha, pos.Coluna] = p;
+            p.Posicao = pos;
         }
     }
 }
