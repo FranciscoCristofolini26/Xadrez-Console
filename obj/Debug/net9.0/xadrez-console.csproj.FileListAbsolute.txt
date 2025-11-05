@@ -1,0 +1,15 @@
+C:\Users\Francisco\Documents\c#-net\xadrez-console\xadrez-console\bin\Debug\net9.0\xadrez-console.exe
+C:\Users\Francisco\Documents\c#-net\xadrez-console\xadrez-console\bin\Debug\net9.0\xadrez-console.deps.json
+C:\Users\Francisco\Documents\c#-net\xadrez-console\xadrez-console\bin\Debug\net9.0\xadrez-console.runtimeconfig.json
+C:\Users\Francisco\Documents\c#-net\xadrez-console\xadrez-console\bin\Debug\net9.0\xadrez-console.dll
+C:\Users\Francisco\Documents\c#-net\xadrez-console\xadrez-console\bin\Debug\net9.0\xadrez-console.pdb
+C:\Users\Francisco\Documents\c#-net\xadrez-console\xadrez-console\obj\Debug\net9.0\xadrez-console.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Francisco\Documents\c#-net\xadrez-console\xadrez-console\obj\Debug\net9.0\xadrez-console.AssemblyInfoInputs.cache
+C:\Users\Francisco\Documents\c#-net\xadrez-console\xadrez-console\obj\Debug\net9.0\xadrez-console.AssemblyInfo.cs
+C:\Users\Francisco\Documents\c#-net\xadrez-console\xadrez-console\obj\Debug\net9.0\xadrez-console.csproj.CoreCompileInputs.cache
+C:\Users\Francisco\Documents\c#-net\xadrez-console\xadrez-console\obj\Debug\net9.0\xadrez-console.sourcelink.json
+C:\Users\Francisco\Documents\c#-net\xadrez-console\xadrez-console\obj\Debug\net9.0\xadrez-console.dll
+C:\Users\Francisco\Documents\c#-net\xadrez-console\xadrez-console\obj\Debug\net9.0\refint\xadrez-console.dll
+C:\Users\Francisco\Documents\c#-net\xadrez-console\xadrez-console\obj\Debug\net9.0\xadrez-console.pdb
+C:\Users\Francisco\Documents\c#-net\xadrez-console\xadrez-console\obj\Debug\net9.0\xadrez-console.genruntimeconfig.cache
+C:\Users\Francisco\Documents\c#-net\xadrez-console\xadrez-console\obj\Debug\net9.0\ref\xadrez-console.dll

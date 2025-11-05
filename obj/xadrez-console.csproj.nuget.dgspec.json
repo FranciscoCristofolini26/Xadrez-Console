@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\Francisco\\Documents\\c#-net\\xadrez-console\\Xadrez-Console\\xadrez-console.csproj": {}
+    "C:\\Users\\Francisco\\Documents\\c#-net\\xadrez-console\\xadrez-console\\xadrez-console.csproj": {}
   },
   "projects": {
-    "C:\\Users\\Francisco\\Documents\\c#-net\\xadrez-console\\Xadrez-Console\\xadrez-console.csproj": {
+    "C:\\Users\\Francisco\\Documents\\c#-net\\xadrez-console\\xadrez-console\\xadrez-console.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\Francisco\\Documents\\c#-net\\xadrez-console\\Xadrez-Console\\xadrez-console.csproj",
+        "projectUniqueName": "C:\\Users\\Francisco\\Documents\\c#-net\\xadrez-console\\xadrez-console\\xadrez-console.csproj",
         "projectName": "xadrez-console",
-        "projectPath": "C:\\Users\\Francisco\\Documents\\c#-net\\xadrez-console\\Xadrez-Console\\xadrez-console.csproj",
+        "projectPath": "C:\\Users\\Francisco\\Documents\\c#-net\\xadrez-console\\xadrez-console\\xadrez-console.csproj",
         "packagesPath": "C:\\Users\\Francisco\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\Francisco\\Documents\\c#-net\\xadrez-console\\Xadrez-Console\\obj\\",
+        "outputPath": "C:\\Users\\Francisco\\Documents\\c#-net\\xadrez-console\\xadrez-console\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
