@@ -15,14 +15,22 @@ namespace xadrez_console
 
             try
             {
-                Tabuleiro tab = new Tabuleiro(8, 8);
+                PartidaDeXadrez partida = new PartidaDeXadrez();
 
-                tab.ColocarPeca(new Rei(tab, Cor.Preta), new Posicao(1, 0));
-                tab.ColocarPeca(new Torre(tab, Cor.Preta), new Posicao(6, 7));
-                tab.ColocarPeca(new Rainha(tab , Cor.Branca), new Posicao(7, 7));
+                while(!partida.Terminada)
+                {
+                    Console.Clear();
+                    Tela.ImprimirTabuleiro(partida.Tab);
+                    System.Console.WriteLine();
+
+                    System.Console.Write("Origem: ");
+                    Posicao origem = Tela.LerPosicaoXadrez().ToPosicao();
+                    System.Console.Write("Destino: ");
+                    Posicao destino = Tela.LerPosicaoXadrez().ToPosicao();
+
+                    partida.ExecutaMovimento(origem, destino);
+                }
                 
-
-                Tela.ImprimirTabuleiro(tab);
             } catch (TabuleiroException e)
             {
                 Console.WriteLine(e.Message);
