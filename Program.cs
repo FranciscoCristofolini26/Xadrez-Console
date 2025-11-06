@@ -36,7 +36,8 @@ namespace xadrez_console
                         Posicao destino = Tela.LerPosicaoXadrez().ToPosicao();
                         partida.ValidarPosicaoDeDestino(origem, destino);
 
-                        partida.ExecutaMovimento(origem, destino);
+                        // executa a jogada completa (trata xeque/xequemate, turno, mudança de jogador)
+                        partida.RealizaJogada(origem, destino);
                     }
                     catch (TabuleiroException e)
                     {

@@ -41,6 +41,9 @@ namespace xadrez
         {
             Peca p = Tab.RetirarPeca(destino);
             p.DecrementarQteMovimentos();
+            // recoloca a peça que se moveu de volta na origem
+            Tab.ColocarPeca(p, origem);
+            // se houve captura, recoloca a peça capturada no destino e remove da lista de capturadas
             if (pecaCapturada != null)
             {
                 Tab.ColocarPeca(pecaCapturada, destino);
@@ -93,7 +96,7 @@ namespace xadrez
 
         public void ValidarPosicaoDeDestino(Posicao origem, Posicao destino)
         {
-            if (!Tab.peca(origem).PodeMoverPara(destino))
+            if (!Tab.peca(origem).MovimentoPossivel(destino))
             {
                 throw new TabuleiroException("Posição de destino inválida");
             }
@@ -194,9 +197,9 @@ namespace xadrez
                     {
                         if (mat[i, j])
                         {
-                            Posicao ?origem = x.Posicao;
+                            Posicao origem = x.Posicao; // garantir tipo não-null aqui
                             Posicao destino = new Posicao(i, j);
-                            Peca pecaCapturada = ExecutaMovimento(origem, new Posicao(i, j));
+                            Peca pecaCapturada = ExecutaMovimento(origem, destino);
                             bool TesteXeque = EstaEmXeque(cor);
                             DesfazMovimento(origem, destino, pecaCapturada);
                             if (!TesteXeque)

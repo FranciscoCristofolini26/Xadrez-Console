@@ -50,7 +50,7 @@ namespace xadrez
                 mat[pos.Linha, pos.Coluna] = true;
             }
             //s
-            pos.DefinirValores(Posicao.Linha - 1, Posicao.Coluna + 1);
+            pos.DefinirValores(Posicao.Linha + 1, Posicao.Coluna);
             if (Tab.PosicaoValida(pos) && PodeMover(pos))
             {
                 mat[pos.Linha, pos.Coluna] = true;
@@ -62,7 +62,7 @@ namespace xadrez
                 mat[pos.Linha, pos.Coluna] = true;
             }
             //o
-            pos.DefinirValores(Posicao.Linha + 1, Posicao.Coluna);
+            pos.DefinirValores(Posicao.Linha, Posicao.Coluna - 1);
             if (Tab.PosicaoValida(pos) && PodeMover(pos))
             {
                 mat[pos.Linha, pos.Coluna] = true;
