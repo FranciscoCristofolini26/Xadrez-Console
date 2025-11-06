@@ -6,16 +6,48 @@ namespace xadrez_console
 {
     class Tela
     {
+        public static void ImprimirPartida(PartidaDeXadrez partida)
+        {
+            ImprimirTabuleiro(partida.Tab);
+            System.Console.WriteLine();
+            ImprimirPecasCapturadas(partida);
+            System.Console.WriteLine();
+            System.Console.WriteLine("Turno: " + partida.Turno);
+            System.Console.WriteLine("Aguardando jogada: " + partida.JogadorAtual);
+        }
+
+        public static void ImprimirPecasCapturadas(PartidaDeXadrez partida)
+        {
+            System.Console.WriteLine("Peças capturadas: ");
+            System.Console.Write("Brancas: ");
+            ImprimirConjunto(partida.PecasCapturadas(Cor.Branca));
+            System.Console.WriteLine();
+            System.Console.Write("Pretas: ");
+            ConsoleColor aux = ConsoleColor.Yellow;
+            Console.ForegroundColor = ConsoleColor.Yellow;
+            ImprimirConjunto(partida.PecasCapturadas(Cor.Preta));
+            Console.ForegroundColor = aux;
+            System.Console.WriteLine();
+        }
+
+        public static void ImprimirConjunto(HashSet<Peca> conjunto)
+        {
+            Console.Write("[");
+            foreach (Peca x in conjunto)
+            {
+                Console.Write(x + " ");
+            }
+            Console.Write("]");
+        }
+
         public static void ImprimirTabuleiro(Tabuleiro Tab)
         {
 
 
             for (int i = 0; i < Tab.Linha; i++)
             {
-                ConsoleColor aux = Console.ForegroundColor;
-                Console.ForegroundColor = ConsoleColor.Yellow;
                 Console.Write(8 - i + " ");
-                Console.ForegroundColor = aux;
+       
 
                 for (int j = 0; j < Tab.Coluna; j++)
                 {
@@ -26,9 +58,36 @@ namespace xadrez_console
                 Console.WriteLine();
 
             }
-            Console.ForegroundColor = ConsoleColor.Yellow;
             Console.WriteLine("  a  b  c  d  e  f  g  h");
-            
+
+        }
+        
+        public static void ImprimirTabuleiro(Tabuleiro Tab, bool[,] posicoesPossiveis)
+        {
+
+            ConsoleColor fundoOriginal = Console.BackgroundColor;
+            ConsoleColor fundoAlterado = ConsoleColor.DarkGray;
+
+            for (int i = 0; i < Tab.Linha; i++)
+            {
+                Console.Write(8 - i + " ");
+                for (int j = 0; j < Tab.Coluna; j++)
+                {
+                    if (posicoesPossiveis[i,j])
+                    {
+                        Console.BackgroundColor = fundoAlterado;
+                    } else
+                    {
+                        Console.BackgroundColor = fundoOriginal;
+                    }
+                    ImprimirPeca(Tab.Peca(i, j));
+                    Console.BackgroundColor = fundoOriginal;
+                }
+                Console.WriteLine();
+                
+            }
+            Console.WriteLine("  a  b  c  d  e  f  g  h");
+            Console.BackgroundColor = fundoOriginal;
         }
 
         public static PosicaoXadrez LerPosicaoXadrez()
@@ -61,32 +120,6 @@ namespace xadrez_console
             Console.Write(" ");
         }
 
-        public static void ImprimirTabuleiro(Tabuleiro Tab, bool[,] posicoesPossiveis)
-        {
-
-            ConsoleColor fundoOriginal = Console.BackgroundColor;
-            ConsoleColor fundoAlterado = ConsoleColor.DarkGray;
-
-            for (int i = 0; i < Tab.Linha; i++)
-            {
-                Console.Write(8 - i + " ");
-                for (int j = 0; j < Tab.Coluna; j++)
-                {
-                    if (posicoesPossiveis[i,j])
-                    {
-                        Console.BackgroundColor = fundoAlterado;
-                    } else
-                    {
-                        Console.BackgroundColor = fundoOriginal;
-                    }
-                    ImprimirPeca(Tab.Peca(i, j));
-                    Console.BackgroundColor = fundoOriginal;
-                }
-                Console.WriteLine();
-                
-            }
-            Console.WriteLine("  a b c d e f g h");
-            Console.BackgroundColor = fundoOriginal;
-        }
+       
     }
 }

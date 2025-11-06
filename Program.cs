@@ -22,7 +22,7 @@ namespace xadrez_console
                     try
                     {
                         Console.Clear();
-                        Tela.ImprimirTabuleiro(partida.Tab);
+                        Tela.ImprimirPartida(partida);
                         System.Console.WriteLine();
                         System.Console.WriteLine("Turno: " + partida.Turno);
                         Console.WriteLine("Agurdando jogada: " + partida.JogadorAtual);
