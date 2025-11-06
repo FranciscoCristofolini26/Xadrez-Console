@@ -14,6 +14,10 @@ namespace xadrez_console
             System.Console.WriteLine();
             System.Console.WriteLine("Turno: " + partida.Turno);
             System.Console.WriteLine("Aguardando jogada: " + partida.JogadorAtual);
+            if (partida.xeque)
+            {
+                System.Console.WriteLine("XEQUE!");
+            }
         }
 
         public static void ImprimirPecasCapturadas(PartidaDeXadrez partida)
@@ -58,7 +62,7 @@ namespace xadrez_console
                 Console.WriteLine();
 
             }
-            Console.WriteLine("  a  b  c  d  e  f  g  h");
+            Console.WriteLine("  a b c d e f g h");
 
         }
         
@@ -86,13 +90,13 @@ namespace xadrez_console
                 Console.WriteLine();
                 
             }
-            Console.WriteLine("  a  b  c  d  e  f  g  h");
+            Console.WriteLine("  a b c d e f g h");
             Console.BackgroundColor = fundoOriginal;
         }
 
         public static PosicaoXadrez LerPosicaoXadrez()
         {
-            string s = Console.ReadLine();
+            string ?s = Console.ReadLine();
             char coluna = s[0];
             int linha = int.Parse(s[1] + "");
             return new PosicaoXadrez(coluna, linha);
@@ -103,21 +107,23 @@ namespace xadrez_console
             {
                 System.Console.Write(": ");
             }
-            else if (peca.Cor == Cor.Branca)
-            {
-                ConsoleColor aux = Console.ForegroundColor;
-                Console.ForegroundColor = ConsoleColor.Blue;
-                Console.Write(peca + " ");
-                Console.ForegroundColor = aux;
-            }
             else
             {
-                ConsoleColor aux = Console.ForegroundColor;
-                Console.ForegroundColor = ConsoleColor.Red;
-                Console.Write(peca + " ");
-                Console.ForegroundColor = aux;
+                if (peca.Cor == Cor.Branca)
+                {
+                    ConsoleColor aux = Console.ForegroundColor;
+                    Console.ForegroundColor = ConsoleColor.Blue;
+                    Console.Write(peca + " ");
+                    Console.ForegroundColor = aux;
+                }
+                else
+                {
+                    ConsoleColor aux = Console.ForegroundColor;
+                    Console.ForegroundColor = ConsoleColor.Red;
+                    Console.Write(peca + " ");
+                    Console.ForegroundColor = aux;
+                }
             }
-            Console.Write(" ");
         }
 
        

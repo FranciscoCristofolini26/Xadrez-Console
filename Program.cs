@@ -24,8 +24,8 @@ namespace xadrez_console
                         Console.Clear();
                         Tela.ImprimirPartida(partida);
                         System.Console.WriteLine();
-                        System.Console.WriteLine("Turno: " + partida.Turno);
-                        Console.WriteLine("Agurdando jogada: " + partida.JogadorAtual);
+                        // System.Console.WriteLine("Turno: " + partida.Turno);
+                        // Console.WriteLine("Agurdando jogada: " + partida.JogadorAtual);
                         System.Console.WriteLine();
                         System.Console.Write("Origem: ");
                         Posicao origem = Tela.LerPosicaoXadrez().ToPosicao();
