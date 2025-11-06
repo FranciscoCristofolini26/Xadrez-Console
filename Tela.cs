@@ -13,11 +13,19 @@ namespace xadrez_console
             ImprimirPecasCapturadas(partida);
             System.Console.WriteLine();
             System.Console.WriteLine("Turno: " + partida.Turno);
-            System.Console.WriteLine("Aguardando jogada: " + partida.JogadorAtual);
-            if (partida.xeque)
+            if (!partida.Terminada)
             {
-                System.Console.WriteLine("XEQUE!");
+                System.Console.WriteLine("Aguardando jogada: " + partida.JogadorAtual);
+                if (partida.xeque)
+                {
+                    System.Console.WriteLine("XEQUE!");
+                }
+            } else
+            {
+                System.Console.WriteLine("XEQUEMATE!");
+                System.Console.WriteLine("Vencedor: " + partida.JogadorAtual);
             }
+            
         }
 
         public static void ImprimirPecasCapturadas(PartidaDeXadrez partida)

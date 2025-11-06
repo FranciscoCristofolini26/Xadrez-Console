@@ -17,15 +17,13 @@ namespace xadrez_console
             {
                 PartidaDeXadrez partida = new PartidaDeXadrez();
 
-                while(!partida.Terminada)
+                while (!partida.Terminada)
                 {
                     try
                     {
                         Console.Clear();
                         Tela.ImprimirPartida(partida);
                         System.Console.WriteLine();
-                        // System.Console.WriteLine("Turno: " + partida.Turno);
-                        // Console.WriteLine("Agurdando jogada: " + partida.JogadorAtual);
                         System.Console.WriteLine();
                         System.Console.Write("Origem: ");
                         Posicao origem = Tela.LerPosicaoXadrez().ToPosicao();
@@ -39,12 +37,15 @@ namespace xadrez_console
                         partida.ValidarPosicaoDeDestino(origem, destino);
 
                         partida.ExecutaMovimento(origem, destino);
-                    } catch (TabuleiroException e)
+                    }
+                    catch (TabuleiroException e)
                     {
                         Console.WriteLine(e.Message);
                         Console.ReadLine();
                     }
                 }
+                Console.Clear();
+                Tela.ImprimirPartida(partida);
                 
             } catch (TabuleiroException e)
             {

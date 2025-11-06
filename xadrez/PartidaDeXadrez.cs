@@ -64,6 +64,15 @@ namespace xadrez
             {
                 xeque = false;
             }
+
+            if(TesteXequemate(Adversaria(JogadorAtual)))
+            {
+                Terminada = true;
+            } else
+            {
+                Turno++;
+                MudaJogador();
+            }
         }
 
         public void ValidarPosicaoDeOrigem(Posicao pos)
@@ -151,7 +160,7 @@ namespace xadrez
             }
             return null;
         }
-        
+
         public bool EstaEmXeque(Cor cor)
         {
             Peca R = rei(cor);
@@ -168,6 +177,38 @@ namespace xadrez
                 }
             }
             return false;
+        }
+        
+        public bool TesteXequemate(Cor cor)
+        {
+            if (!EstaEmXeque(cor))
+            {
+                return false;
+            }
+            foreach (Peca x in PecasEmJogo(cor))
+            {
+                bool[,] mat = x.MovimentosPossiveis();
+                for (int i = 0; i < Tab.Linha; i++)
+                {
+                    for (int j = 0; j < Tab.Coluna; j++)
+                    {
+                        if (mat[i, j])
+                        {
+                            Posicao ?origem = x.Posicao;
+                            Posicao destino = new Posicao(i, j);
+                            Peca pecaCapturada = ExecutaMovimento(origem, new Posicao(i, j));
+                            bool TesteXeque = EstaEmXeque(cor);
+                            DesfazMovimento(origem, destino, pecaCapturada);
+                            if (!TesteXeque)
+                            {
+                                return false;
+                            }
+                        }
+                    }
+                }
+
+            }
+            return true;
         }
         public void ColocarNovaPeca(char coluna, int linha, Peca Peca)
         {
