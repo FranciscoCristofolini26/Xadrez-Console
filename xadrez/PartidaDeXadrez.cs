@@ -145,6 +145,22 @@ namespace xadrez
                 DesfazMovimento(origem, destino, pecaCapturada);
                 throw new TabuleiroException("Você não pode se colocar em xeque!");
             }
+
+            Peca p = Tab.peca(destino);
+
+            //promocao
+
+            if(p is Peao)
+            {
+                if (p.Cor == Cor.Branca && destino.Linha == 0 || p.Cor == Cor.Preta && destino.Linha == 8) {
+                    p = Tab.RetirarPeca(destino);
+                    pecas.Remove(p);
+                    Peca rainha = new Rainha(Tab, p.Cor);
+                    Tab.ColocarPeca(rainha, destino);
+                    pecas.Add(rainha);
+                }
+            }
+                        
             if (EstaEmXeque(Adversaria(JogadorAtual)))
             {
                 xeque = true;
@@ -164,7 +180,7 @@ namespace xadrez
                 MudaJogador();
             }
 
-            Peca p = Tab.peca(destino);
+
             //play en passant
             if (p is Peao && (destino.Linha == origem.Linha - 2 || destino.Linha == origem.Linha + 2))
             {
